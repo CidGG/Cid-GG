@@ -19,7 +19,8 @@ const articles = (await getCollection("articulos", ({ data }) => data.draft !== 
     description: articulo.data.description,
     slug: articulo.id,
     tag: articulo.data.tag || "PUBLICACIÓN",
-    visual: articulo.data.visual || "games"
+    visual: articulo.data.visual || "games",
+    cover: articulo.data.cover
   }));
 
 const socialLinks = [
@@ -143,9 +144,10 @@ const socialLinks = [
           {articles.map((article, index) => (
             <article class={`article-card ${article.visual}`}>
               <a href={`/articulos/${article.slug}/`} class="article-visual" aria-label={`Explorar ${article.title}`}>
+                {article.cover && <img class="article-cover" src={article.cover} alt={article.title} loading="lazy" />}
                 <span class="article-number">0{index + 1}</span>
-                <span class="visual-word">{article.visual === "gta" ? "GTA" : article.visual === "tech" ? "TECNOLOGÍA" : "JUGAR"}</span>
-                <span class="visual-orbit"></span>
+                {!article.cover && <span class="visual-word">{article.visual === "gta" ? "GTA" : article.visual === "tech" ? "TECNOLOGÍA" : "JUGAR"}</span>}
+                {!article.cover && <span class="visual-orbit"></span>}
                 <span class="article-tag">{article.tag}</span>
                 <span class="visual-arrow">↗</span>
               </a>
@@ -307,6 +309,7 @@ const socialLinks = [
   .article-card:hover { border-color: #278fc0; transform: translateY(-5px); }
   .article-visual { display: flex; height: 190px; position: relative; overflow: hidden; align-items: center; justify-content: center; }
   .article-visual:after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg,transparent,#050b15aa); }
+  .article-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
   .gta .article-visual { background: radial-gradient(ellipse at 60% 45%,#a17b45,#263b3d 48%,#111a23); }
   .tech .article-visual { background: radial-gradient(ellipse at 50% 45%,#1674a6,#10253e 55%,#101824); }
   .games .article-visual { background: radial-gradient(ellipse at 45% 50%,#6246a2,#272449 55%,#101824); }
