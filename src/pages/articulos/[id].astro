@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from "astro:content";
+import PageLayout from "../../layouts/PageLayout.astro";
+
+export async function getStaticPaths() {
+  const articulos = await getCollection("articulos", ({ data }) => {
+    return data.draft !== true;
+  });
+
+  return articulos.map((articulo) => ({
+    params: { id: articulo.id },
+    props: { articulo },
+  }));
+}
+
+const { articulo } = Astro.props;
+const { Content } = await render(articulo);
+
+const { title, description, category, tag, pubDate } = articulo.data;
+const fecha = pubDate.toLocaleDateString("es-MX", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+---
+
+<PageLayout title={title} description={description}>
+  <article class="page container">
+    <div class="eyebrow">{category} · {tag || "PUBLICACIÓN"}</div>
+    <h1>{title}</h1>
+    <p class="intro">{description}</p>
+    <p class="article-date">Publicado el {fecha}</p>
+
+    <div class="content">
+      <Content />
+    </div>
+
+    <p><a href="/#noticias">← Volver a las publicaciones de CID GG</a></p>
+  </article>
+</PageLayout>
+
+<style>
+  .article-date {
+    color: #78879b;
+    font-size: 12px;
+    margin-top: 22px;
+  }
+</style>

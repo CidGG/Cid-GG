@@ -1,0 +1,50 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: articulos
+    label: Publicaciones
+    type: collection
+    path: src/content/articulos
+    filename: "{slug}.md"
+    view:
+      fields: [title, category, pubDate, draft]
+      primary: title
+      sort: [pubDate, title]
+      search: [title, description, category]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: description
+        label: Descripción
+        type: text
+        required: true
+      - name: category
+        label: Categoría
+        type: string
+        required: true
+      - name: tag
+        label: Etiqueta
+        type: string
+      - name: pubDate
+        label: Fecha de publicación
+        type: date
+        required: true
+      - name: draft
+        label: Borrador
+        type: boolean
+      - name: cover
+        label: Imagen de portada
+        type: image
+      - name: visual
+        label: Estilo de tarjeta
+        type: string
+      - name: body
+        label: Contenido
+        type: rich-text

@@ -1,4 +1,6 @@
 ---
+import { getCollection } from "astro:content";
+
 const categories = [
   { name: "Grand Theft Auto", slug: "gta", description: "GTA V, GTA VI, versiones y novedades", number: "01" },
   { name: "Videojuegos", slug: "gaming", description: "Videojuegos, lanzamientos y actualidad", number: "02" },
@@ -6,17 +8,26 @@ const categories = [
   { name: "Modificaciones y emulación", slug: "mods", description: "Modificaciones y proyectos de videojuegos", number: "04" }
 ];
 
-const articles = [
-  { category: "GRAND THEFT AUTO", title: "Todo sobre el universo GTA", description: "Noticias, proyectos, novedades y avances de Grand Theft Auto.", slug: "gta", tag: "DESTACADO", visual: "gta" },
-  { category: "TECNOLOGÍA", title: "La tecnología detrás de los videojuegos", description: "Hardware, gráficos, rendimiento y nuevas tecnologías.", slug: "tecnologia", tag: "TECNOLOGÍA", visual: "tech" },
-  { category: "VIDEOJUEGOS", title: "Descubre nuevos mundos", description: "Videojuegos, experiencias y contenido de la comunidad.", slug: "gaming", tag: "JUEGOS", visual: "games" }
-];
+const articles = (await getCollection("articulos", ({ data }) => data.draft !== true))
+  .sort((a, b) =>
+    Number(b.data.tag === "DESTACADO") - Number(a.data.tag === "DESTACADO") ||
+    b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  )
+  .map((articulo) => ({
+    category: articulo.data.category,
+    title: articulo.data.title,
+    description: articulo.data.description,
+    slug: articulo.id,
+    tag: articulo.data.tag || "PUBLICACIÓN",
+    visual: articulo.data.visual || "games"
+  }));
 
 const socialLinks = [
   { name: "Facebook", url: "https://www.facebook.com/CidGGOficial" },
   { name: "Twitch", url: "https://www.twitch.tv/cidgg" },
   { name: "Kick", url: "https://kick.com/cidgg" },
-  { name: "TikTok", url: "https://www.tiktok.com/@cidgg" }
+  { name: "TikTok", url: "https://www.tiktok.com/@cidgg" },
+  { name: "YouTube", url: "https://www.youtube.com/@CidGG" }
 ];
 ---
 
@@ -131,7 +142,7 @@ const socialLinks = [
         <div class="article-grid">
           {articles.map((article, index) => (
             <article class={`article-card ${article.visual}`}>
-              <a href={`#${article.slug}`} class="article-visual" aria-label={`Explorar ${article.title}`}>
+              <a href={`/articulos/${article.slug}/`} class="article-visual" aria-label={`Explorar ${article.title}`}>
                 <span class="article-number">0{index + 1}</span>
                 <span class="visual-word">{article.visual === "gta" ? "GTA" : article.visual === "tech" ? "TECNOLOGÍA" : "JUGAR"}</span>
                 <span class="visual-orbit"></span>
@@ -142,12 +153,12 @@ const socialLinks = [
                 <span class="article-category">{article.category}</span>
                 <h3>{article.title}</h3>
                 <p>{article.description}</p>
-                <a href={`#${article.slug}`} class="read-link">DESCUBRIR MÁS <span>→</span></a>
+                <a href={`/articulos/${article.slug}/`} class="read-link">DESCUBRIR MÁS <span>→</span></a>
               </div>
             </article>
           ))}
         </div>
-        <p class="demo-note">Contenido de demostración. Aquí aparecerán tus publicaciones reales.</p>
+
       </section>
 
       <section class="category-section" id="categorias">
@@ -214,6 +225,12 @@ const socialLinks = [
           {socialLinks.map((social) => (
             <a href={social.url} target="_blank" rel="noopener noreferrer">{social.name} ↗</a>
           ))}
+        </div>
+        <div class="footer-legal">
+          <span>INFORMACIÓN</span>
+          <a href="/sobre-nosotros/">Sobre nosotros</a>
+          <a href="/contacto/">Contacto</a>
+          <a href="/politica-de-privacidad/">Política de privacidad</a>
         </div>
       </div>
       <div class="container footer-bottom">
@@ -339,6 +356,10 @@ const socialLinks = [
   .footer-social > span { grid-column: 1/-1; font-size: 9px; letter-spacing: 1.5px; color: #43bfff; font-weight: 900; }
   .footer-social a { font-size: 11px; color: #a5b1c2; }
   .footer-social a:hover { color: #37baff; }
+  .footer-legal { display: grid; grid-template-columns: 1fr; gap: 13px; align-content: start; }
+  .footer-legal > span { font-size: 9px; letter-spacing: 1.5px; color: #43bfff; font-weight: 900; }
+  .footer-legal a { font-size: 11px; color: #a5b1c2; }
+  .footer-legal a:hover { color: #37baff; }
   .footer-bottom { min-height: 55px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #1b2938; color: #64748b; font-size: 8px; letter-spacing: 1px; gap: 15px; }
 
   @media(max-width: 760px) {
@@ -380,7 +401,3 @@ const socialLinks = [
     .footer-bottom { padding-top: 15px; padding-bottom: 15px; flex-direction: column; align-items: start; }
   }
 </style>
-
-
-
-

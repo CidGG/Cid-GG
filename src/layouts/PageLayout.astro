@@ -1,0 +1,119 @@
+---
+const { title, description } = Astro.props;
+const year = new Date().getFullYear();
+const socialLinks = [
+  { name: "Facebook", url: "https://www.facebook.com/CidGGOficial" },
+  { name: "Twitch", url: "https://www.twitch.tv/cidgg" },
+  { name: "Kick", url: "https://kick.com/cidgg" },
+  { name: "TikTok", url: "https://www.tiktok.com/@cidgg" },
+  { name: "YouTube", url: "https://www.youtube.com/@CidGG" },
+];
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#080b12" />
+  <title>{title} | CID GG</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-container">
+      <a href="/" class="logo" aria-label="CID GG Inicio">CID<span>GG</span><i>.</i></a>
+      <nav class="navigation" aria-label="Navegación principal">
+        <a href="/">Inicio</a>
+        <a href="/#noticias">Noticias</a>
+        <a href="/#categorias">Categorías</a>
+        <a href="/#streams">Directos</a>
+      </nav>
+      <a href="https://www.facebook.com/CidGGOficial" target="_blank" rel="noopener noreferrer" class="nav-button">COMUNIDAD <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-main">
+      <div>
+        <a href="/" class="logo footer-logo">CID<span>GG</span><i>.</i></a>
+        <p>Videojuegos sin límites.<br />Una comunidad, infinitas experiencias.</p>
+      </div>
+      <div class="footer-social">
+        <span>ENCUÉNTRANOS EN</span>
+        {socialLinks.map((social) => (
+          <a href={social.url} target="_blank" rel="noopener noreferrer">{social.name} ↗</a>
+        ))}
+      </div>
+      <div class="footer-legal">
+        <span>INFORMACIÓN</span>
+        <a href="/sobre-nosotros/">Sobre nosotros</a>
+        <a href="/contacto/">Contacto</a>
+        <a href="/politica-de-privacidad/">Política de privacidad</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© {year} CID GG. TODOS LOS DERECHOS RESERVADOS.</span>
+      <span>PROYECTO INDEPENDIENTE DE VIDEOJUEGOS.</span>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(html) { scroll-behavior: smooth; }
+  :global(body) { margin: 0; background: #080b12; color: #f4f7fc; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+  :global(a) { color: inherit; text-decoration: none; }
+  .container { width: min(1160px, calc(100% - 48px)); margin: auto; }
+  .header { height: 78px; background: rgba(8,11,18,.96); border-bottom: 1px solid #1c2736; position: sticky; top: 0; z-index: 20; }
+  .nav-container { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+  .logo { font-size: 29px; font-weight: 1000; letter-spacing: -2px; }
+  .logo span, .logo i { color: #29bdff; }
+  .logo i { font-style: normal; }
+  .navigation { display: flex; align-items: center; gap: 35px; }
+  .navigation a { font-size: 12px; font-weight: 700; color: #9caabe; transition: .2s; }
+  .navigation a:hover { color: #31bdff; }
+  .nav-button { border: 1px solid #2b9fd4; padding: 11px 17px; border-radius: 4px; font-size: 11px; font-weight: 800; }
+  .nav-button span { color: #2dbdff; margin-left: 8px; }
+  .page { min-height: 65vh; padding: 85px 0 100px; }
+  .eyebrow { color: #42c3ff; font-size: 10px; font-weight: 900; letter-spacing: 2px; }
+  h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.05; letter-spacing: -3px; margin: 18px 0; }
+  h1 span, h2 span { color: #32bfff; }
+  .intro { max-width: 760px; color: #a1afc2; font-size: 16px; line-height: 1.8; }
+  .content { max-width: 850px; margin-top: 55px; }
+  .content section { padding: 25px 0; border-top: 1px solid #1b2938; }
+  .content h2 { font-size: 22px; margin: 0 0 14px; }
+  .content p, .content li { color: #a1afc2; font-size: 14px; line-height: 1.9; }
+  .content ul { padding-left: 22px; }
+  .content a { color: #43bfff; text-decoration: underline; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 25px; }
+  .contact-links a { border: 1px solid #2b9fd4; padding: 13px 18px; font-size: 12px; font-weight: 800; }
+  .footer { background: #070a10; border-top: 1px solid #1b2938; }
+  .footer-main { display: flex; justify-content: space-between; gap: 30px; padding-top: 55px; padding-bottom: 45px; }
+  .footer-logo { font-size: 31px; }
+  .footer-main p { color: #78879b; font-size: 11px; line-height: 1.8; }
+  .footer-social { display: grid; grid-template-columns: repeat(2,auto); gap: 13px 30px; align-content: start; }
+  .footer-social > span { grid-column: 1/-1; font-size: 9px; letter-spacing: 1.5px; color: #43bfff; font-weight: 900; }
+  .footer-social a { font-size: 11px; color: #a5b1c2; }
+  .footer-social a:hover { color: #37baff; }
+  .footer-legal { display: grid; grid-template-columns: 1fr; gap: 13px; align-content: start; }
+  .footer-legal > span { font-size: 9px; letter-spacing: 1.5px; color: #43bfff; font-weight: 900; }
+  .footer-legal a { font-size: 11px; color: #a5b1c2; }
+  .footer-legal a:hover { color: #37baff; }
+  .footer-bottom { min-height: 55px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #1b2938; color: #64748b; font-size: 8px; letter-spacing: 1px; gap: 15px; }
+  @media(max-width:760px) {
+    .container { width: min(100% - 32px,1160px); }
+    .header { height: 68px; }
+    .navigation { gap: 13px; }
+    .navigation a { font-size: 9px; }
+    .nav-button { display: none; }
+    .page { padding: 60px 0 75px; }
+    .footer-main { flex-direction: column; }
+    .footer-bottom { padding: 15px 0; flex-direction: column; align-items: start; }
+  }
+</style>
