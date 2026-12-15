@@ -43,6 +43,13 @@ const socialLinks = [
     <meta property="og:title" content="CID GG | Videojuegos sin límites" />
     <meta property="og:description" content="Noticias, videojuegos, tecnología y entretenimiento digital." />
     <meta property="og:type" content="website" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="CID GG" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="CID GG | Videojuegos sin límites" />
+    <meta name="twitter:description" content="Noticias, videojuegos, tecnología y entretenimiento digital." />
     <title>CID GG | Videojuegos sin límites</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>

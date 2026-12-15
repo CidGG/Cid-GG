@@ -24,7 +24,7 @@ const fecha = pubDate.toLocaleDateString("es-MX", {
 });
 ---
 
-<PageLayout title={title} description={description}>
+<PageLayout title={title} description={description} image={cover} type="article">
   <article class="page container">
     <div class="eyebrow">{category} · {tag || "PUBLICACIÓN"}</div>
     <h1>{title}</h1>

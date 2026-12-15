@@ -1,5 +1,7 @@
 ---
-const { title, description } = Astro.props;
+const { title, description, image, type = "website" } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const socialImage = image ? new URL(image, Astro.site) : undefined;
 const year = new Date().getFullYear();
 const socialLinks = [
   { name: "Facebook", url: "https://www.facebook.com/CidGGOficial" },
@@ -16,6 +18,18 @@ const socialLinks = [
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={description} />
   <meta name="theme-color" content="#080b12" />
+  <link rel="canonical" href={canonicalURL} />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:site_name" content="CID GG" />
+  <meta property="og:type" content={type || "website"} />
+  <meta property="og:title" content={`${title} | CID GG`} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalURL} />
+  {socialImage && <meta property="og:image" content={socialImage} />}
+  <meta name="twitter:card" content={socialImage ? "summary_large_image" : "summary"} />
+  <meta name="twitter:title" content={`${title} | CID GG`} />
+  <meta name="twitter:description" content={description} />
+  {socialImage && <meta name="twitter:image" content={socialImage} />}
   <title>{title} | CID GG</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
