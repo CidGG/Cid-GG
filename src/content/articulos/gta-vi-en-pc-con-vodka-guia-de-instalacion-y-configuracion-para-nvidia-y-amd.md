@@ -55,11 +55,11 @@ Si utilizas la versión portable, conserva juntos los archivos del lanzador y de
 
 ### 2. Preparar los archivos del juego
 
-Necesitarás una copia propia del juego obtenida legalmente.
+Descarga Juego + Port  
+[https://shrinki.cc/granturismoauto6](https://shrinki.cc/granturismoauto6)
 
-Organiza los archivos en una carpeta independiente y comprueba que la instalación esté completa antes de configurar VODKA.
-
-No descargues ejecutables de procedencia desconocida ni sustituyas archivos originales por versiones modificadas que no puedas verificar.
+Contraseña:  
+\*CidGG\*
 
 ### 3. Abrir el lanzador
 
@@ -147,7 +147,7 @@ Si aparecen errores gráficos o inestabilidad, vuelve a la configuración anteri
 
 ## ¿VODKA es un port oficial de GTA VI para PC?
 
-No. VODKA es un proyecto comunitario independiente que proporciona una capa de compatibilidad para ejecutar el juego en Windows mediante una copia propia.
+1. VODKA es un proyecto comunitario independiente que proporciona una capa de compatibilidad para ejecutar el juego en Windows mediante una copia propia.
 
 No es un lanzamiento oficial para PC de Rockstar Games y su funcionamiento puede cambiar entre versiones.
 
