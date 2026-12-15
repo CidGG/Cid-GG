@@ -7,10 +7,11 @@ description: >-
   un motor de ejecución personalizado con un lanzador que permite configurar
   diferentes opciones gráficas.
 category: GRAND THEFT AUTO
-tag: gta
+tag: GTA VI
 pubDate: 2026-12-15
 draft: false
 cover: /uploads/shaderamd.webp
+visual: games
 ---
 ---
 
