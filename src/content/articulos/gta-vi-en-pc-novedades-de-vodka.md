@@ -6,7 +6,7 @@ description: >-
 category: GRAND THEFT AUTO
 tag: VODKA
 pubDate: 2026-12-15
-draft: true
+draft: false
 visual: gta
 ---
 ## El avance de GTA VI en PC
