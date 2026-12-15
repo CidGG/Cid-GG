@@ -71,3 +71,6 @@ En CID GG seguiremos sus actualizaciones, compararemos sus avances con otros pro
 
 - [BuildWatch: seguimiento de proyectos de GTA VI para PC](https://buildwatch.online/)
 - [VODKA: versiones y notas oficiales del proyecto](https://github.com/skuza-oss/vodka/)
+## También te puede interesar
+
+Si quieres conocer los componentes que influyen en el rendimiento de los videojuegos en computadora, consulta nuestra guía sobre [hardware para PC gaming](/articulos/hardware-pc-gaming/).

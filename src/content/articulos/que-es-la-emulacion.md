@@ -49,3 +49,8 @@ Evita descargas de sitios desconocidos que distribuyan archivos ejecutables sosp
 ## Conclusión
 
 La emulación combina conocimientos de software y hardware para reproducir el funcionamiento de otras plataformas. Es una herramienta interesante para la tecnología y la conservación de videojuegos, siempre que se utilice con atención a la compatibilidad, la seguridad y los derechos correspondientes.
+
+## También te puede interesar
+
+- Aprende qué función cumplen los componentes de una computadora en nuestra guía de [hardware para PC gaming](/articulos/hardware-pc-gaming/).
+- Conoce los proyectos comunitarios que exploran la ejecución de GTA VI en PC en nuestro artículo sobre [VODKA y los ports comunitarios](/articulos/gta-vi-pc-vodka/).
