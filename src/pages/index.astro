@@ -1,14 +1,14 @@
 ---
 const categories = [
-  { name: "Grand Theft Auto", slug: "gta", description: "GTA V, GTA VI, ports y novedades", number: "01" },
-  { name: "Gaming", slug: "gaming", description: "Videojuegos, lanzamientos y actualidad", number: "02" },
+  { name: "Grand Theft Auto", slug: "gta", description: "GTA V, GTA VI, versiones y novedades", number: "01" },
+  { name: "Videojuegos", slug: "gaming", description: "Videojuegos, lanzamientos y actualidad", number: "02" },
   { name: "Tecnología", slug: "tecnologia", description: "Hardware, rendimiento y optimización", number: "03" },
-  { name: "Mods & Emulación", slug: "mods", description: "Modificaciones y proyectos gaming", number: "04" }
+  { name: "Modificaciones y emulación", slug: "mods", description: "Modificaciones y proyectos de videojuegos", number: "04" }
 ];
 
 const articles = [
   { category: "GRAND THEFT AUTO", title: "Todo sobre el universo GTA", description: "Noticias, proyectos, novedades y avances de Grand Theft Auto.", slug: "gta", tag: "DESTACADO", visual: "gta" },
-  { category: "TECNOLOGÍA", title: "La tecnología detrás del gaming", description: "Hardware, gráficos, rendimiento y nuevas tecnologías.", slug: "tecnologia", tag: "TECNOLOGÍA", visual: "tech" },
+  { category: "TECNOLOGÍA", title: "La tecnología detrás de los videojuegos", description: "Hardware, gráficos, rendimiento y nuevas tecnologías.", slug: "tecnologia", tag: "TECNOLOGÍA", visual: "tech" },
   { category: "VIDEOJUEGOS", title: "Descubre nuevos mundos", description: "Videojuegos, experiencias y contenido de la comunidad.", slug: "gaming", tag: "JUEGOS", visual: "games" }
 ];
 
@@ -26,12 +26,12 @@ const socialLinks = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="description" content="CID GG: noticias gaming, GTA, videojuegos, tecnología, mods, emulación y streams. Gaming without limits." />
+    <meta name="description" content="CID GG: noticias de videojuegos, GTA, tecnología, modificaciones, emulación y transmisiones en vivo. Videojuegos sin límites." />
     <meta name="theme-color" content="#080b12" />
-    <meta property="og:title" content="CID GG | Gaming Without Limits" />
-    <meta property="og:description" content="Noticias, videojuegos, tecnología y entretenimiento gaming." />
+    <meta property="og:title" content="CID GG | Videojuegos sin límites" />
+    <meta property="og:description" content="Noticias, videojuegos, tecnología y entretenimiento digital." />
     <meta property="og:type" content="website" />
-    <title>CID GG | Gaming Without Limits</title>
+    <title>CID GG | Videojuegos sin límites</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
 
@@ -46,7 +46,7 @@ const socialLinks = [
           <a href="#inicio" class="active">Inicio</a>
           <a href="#noticias">Noticias</a>
           <a href="#categorias">Categorías</a>
-          <a href="#streams">Streams</a>
+          <a href="#streams">Directos</a>
         </nav>
 
         <a href="https://www.facebook.com/CidGGOficial" target="_blank" rel="noopener noreferrer" class="nav-button">
@@ -71,7 +71,7 @@ const socialLinks = [
             </h1>
 
             <p>
-              Noticias, videojuegos, tecnología y experiencias gaming.
+              Noticias, videojuegos, tecnología y entretenimiento.
               Explora un universo donde el entretenimiento nunca se detiene.
             </p>
 
@@ -95,12 +95,12 @@ const socialLinks = [
               <div class="art-top">CID GG / DIVISIÓN VIDEOJUEGOS</div>
               <div class="art-monogram">GG</div>
               <div class="art-bottom">
-                <span>CULTURA GAMER</span>
+                <span>CULTURA DE VIDEOJUEGOS</span>
                 <span>01 / 026</span>
               </div>
             </div>
             <div class="art-label">SUBE DE NIVEL <span>↗</span></div>
-            <div class="art-vertical">VIDEOJUEGOS SIN LIMITS</div>
+            <div class="art-vertical">VIDEOJUEGOS SIN LÍMITES</div>
           </div>
         </div>
 
@@ -112,9 +112,9 @@ const socialLinks = [
 
       <section class="ticker" aria-label="Temáticas">
         <div class="ticker-content">
-          <span>VIDEOJUEGOS</span><b>✳</b><span>TECNOLOGÍANOLOGY</span><b>✳</b>
-          <span>GRAND THEFT AUTO</span><b>✳</b><span>STREAMING</span><b>✳</b>
-          <span>MODDING</span><b>✳</b><span>VIDEOJUEGOS</span><b>✳</b>
+          <span>VIDEOJUEGOS</span><b>✳</b><span>TECNOLOGÍA</span><b>✳</b>
+          <span>GRAND THEFT AUTO</span><b>✳</b><span>TRANSMISIONES EN VIVO</span><b>✳</b>
+          <span>MODIFICACIONES</span><b>✳</b><span>VIDEOJUEGOS</span><b>✳</b>
         </div>
       </section>
 
@@ -123,7 +123,7 @@ const socialLinks = [
           <div>
             <div class="eyebrow">LO QUE ESTÁ PASANDO</div>
             <h2>ÚLTIMO <span>CONTENIDO.</span></h2>
-            <p>Descubre las novedades del universo gaming.</p>
+            <p>Descubre las novedades del mundo de los videojuegos.</p>
           </div>
           <a href="#categorias" class="text-link">EXPLORAR TODO ↗</a>
         </div>
@@ -181,13 +181,13 @@ const socialLinks = [
           <div class="stream-content">
             <div class="eyebrow"><span class="pulse"></span> EXPERIENCIA DE JUEGO EN VIVO</div>
             <h2>EL JUEGO<br />NO TERMINA<br /><span>EN EL DIRECTO.</span></h2>
-            <p>Únete a la comunidad, acompáñanos en los streams y disfruta del contenido en vivo.</p>
+            <p>Únete a la comunidad, acompáñanos en las transmisiones y disfruta del contenido en vivo.</p>
             <div class="stream-buttons">
               <a href="https://www.twitch.tv/cidgg" target="_blank" rel="noopener noreferrer" class="button-primary">TWITCH ↗</a>
               <a href="https://kick.com/cidgg" target="_blank" rel="noopener noreferrer" class="button-secondary">KICK ↗</a>
             </div>
           </div>
-          <div class="stream-symbol">LIVE<span>GG</span></div>
+          <div class="stream-symbol">EN VIVO<span>GG</span></div>
         </div>
       </section>
 
@@ -196,7 +196,7 @@ const socialLinks = [
           <div>
             <div class="eyebrow">ÚNETE A LA COMUNIDAD</div>
             <h2>EL UNIVERSO<br /><span>CID GG.</span></h2>
-            <p>Noticias, contenido y gaming. Síguenos y forma parte de la comunidad.</p>
+            <p>Noticias, contenido y videojuegos. Síguenos y forma parte de la comunidad.</p>
           </div>
           <a href="https://www.facebook.com/CidGGOficial" target="_blank" rel="noopener noreferrer" class="button-primary">SEGUIR EN FACEBOOK ↗</a>
         </div>
@@ -207,7 +207,7 @@ const socialLinks = [
       <div class="container footer-main">
         <div>
           <a href="/" class="logo footer-logo">CID<span>GG</span><i>.</i></a>
-          <p>Gaming without limits.<br />Una comunidad, infinitas experiencias.</p>
+          <p>Videojuegos sin límites.<br />Una comunidad, infinitas experiencias.</p>
         </div>
         <div class="footer-social">
           <span>ENCUÉNTRANOS EN</span>
