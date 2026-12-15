@@ -7,6 +7,7 @@ category: GRAND THEFT AUTO
 tag: VODKA
 pubDate: 2026-12-15
 draft: false
+cover: /uploads/portadagta6.avif
 visual: gta
 ---
 ## El avance de GTA VI en PC
