@@ -1,13 +1,15 @@
 ---
 title: "GTA VI para PC: VODKA y el estado de los ports comunitarios"
-description: "Conoce cómo avanza GTA VI en PC mediante proyectos comunitarios, qué ofrece VODKA 0.7.5 y cómo consultar su progreso."
-category: "GRAND THEFT AUTO"
-tag: "DESTACADO"
-pubDate: "2026-12-15"
+description: >-
+  Conoce cómo avanza GTA VI en PC mediante proyectos comunitarios, qué ofrece
+  VODKA 0.7.5 y cómo consultar su progreso.
+category: GRAND THEFT AUTO
+tag: DESTACADO
+pubDate: 2026-12-15
 draft: false
-visual: "gta"
+cover: /uploads/portadagta6.avif
+visual: gta
 ---
-
 La llegada de GTA VI a PC es uno de los temas que más interés despierta entre los jugadores. Mientras esperamos información oficial sobre una versión nativa para computadora, distintos proyectos comunitarios trabajan en capas de compatibilidad y herramientas capaces de ejecutar la versión de consola en Windows.
 
 Entre esos proyectos destaca VODKA, que ha conseguido llamar la atención por sus avances, actualizaciones y resultados compartidos por la comunidad.
@@ -55,7 +57,7 @@ Utiliza archivos del juego que hayas obtenido legítimamente. Evita instaladores
 
 ## ¿VODKA es el port oficial de GTA VI para PC?
 
-No. VODKA es un proyecto comunitario independiente. Sus avances no significan que Rockstar Games haya publicado una versión oficial para Windows.
+1. VODKA es un proyecto comunitario independiente. Sus avances no significan que Rockstar Games haya publicado una versión oficial para Windows.
 
 Tampoco debe interpretarse que una prueba exitosa garantice que todo el juego funcione sin errores o que sea posible completar la experiencia de principio a fin.
 
@@ -68,4 +70,4 @@ En CID GG seguiremos sus actualizaciones, compararemos sus avances con otros pro
 ## Fuentes y seguimiento
 
 - [BuildWatch: seguimiento de proyectos de GTA VI para PC](https://buildwatch.online/)
-- [VODKA: versiones y notas oficiales del proyecto](https://github.com/skuza-oss/vodka/releases)
+- [VODKA: versiones y notas oficiales del proyecto](https://github.com/skuza-oss/vodka/)
